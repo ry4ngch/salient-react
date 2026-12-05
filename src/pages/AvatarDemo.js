@@ -1,5 +1,5 @@
 import React from "react";
-import { Avatar } from "@ry4ngch/salient-react";
+import { Avatar, AvatarBadge, AvatarStack } from "@ry4ngch/salient-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Card, CardContent } from "@ry4ngch/salient-react";
 import { Grid, GridRow, GridItem } from "@ry4ngch/salient-react";
@@ -11,12 +11,16 @@ export default function AvatarDemo() {
     <React.Fragment>
       <h2>Avatar</h2>
       <p>
-        The Avatar component displays an image or a FontAwesome icon, with
-        configurable size, shape, decorative border and a catch-light highlight.
+        The Avatar component displays an image, a FontAwesome icon, or text,
+        with configurable size, shape, decorative border and a catch-light
+        highlight. Use <code>AvatarBadge</code> for a corner marker and{" "}
+        <code>AvatarStack</code> to overlap avatars.
       </p>
 
       <h3>Import</h3>
-      <CodeBlock code={`import { Avatar } from '@ry4ngch/salient-react';`} />
+      <CodeBlock
+        code={`import { Avatar, AvatarBadge, AvatarStack } from '@ry4ngch/salient-react';`}
+      />
 
       <h3>Basic Usage</h3>
       <CodeBlock
@@ -26,6 +30,19 @@ export default function AvatarDemo() {
         code={`<Avatar size="80px" borderGap="10px" hasBorder={true}>
     <FontAwesomeIcon icon={['fas', 'user']} size="sm" />
 </Avatar>`}
+      />
+
+      <h3>Badge & Stack</h3>
+      <CodeBlock
+        code={`<Avatar size="48px">
+  AB
+  <AvatarBadge><i className="icon icon-bookmark" /></AvatarBadge>
+</Avatar>
+
+<AvatarStack>
+  <Avatar size="40px">SL</Avatar>
+  <Avatar size="40px">SL</Avatar>
+</AvatarStack>`}
       />
 
       <h3>Key Props</h3>
@@ -81,6 +98,23 @@ export default function AvatarDemo() {
             Both are passed through to the wrapper div.
           </td>
         </TableRow>
+        <TableRow>
+          <td data-field="Prop">
+            <code>AvatarBadge</code>
+          </td>
+          <td data-field="Description">
+            Small circular marker rendered at the avatar's top-right corner;
+            accepts any children (icon, text).
+          </td>
+        </TableRow>
+        <TableRow>
+          <td data-field="Prop">
+            <code>AvatarStack</code>
+          </td>
+          <td data-field="Description">
+            Overlaps child avatars horizontally; each avatar scales up on hover.
+          </td>
+        </TableRow>
       </Table>
 
       <Card className="card-border mt-2">
@@ -130,6 +164,25 @@ export default function AvatarDemo() {
                   <FontAwesomeIcon icon={["fas", "user"]} size="sm" />
                 </Avatar>
                 <span style={{ marginLeft: "5px" }}>Icon Avatar</span>
+              </GridItem>
+              <GridItem>
+                <Avatar size="80px">
+                  SL
+                  <AvatarBadge>
+                    <i className="icon icon-bookmark" />
+                  </AvatarBadge>
+                </Avatar>
+                <span style={{ marginLeft: "5px" }}>
+                  Text Avatar With Badge
+                </span>
+              </GridItem>
+              <GridItem>
+                <AvatarStack>
+                  <Avatar size="40px">SL</Avatar>
+                  <Avatar size="40px">SL</Avatar>
+                </AvatarStack>
+
+                <span style={{ marginLeft: "5px" }}>Stack Avatars</span>
               </GridItem>
             </GridRow>
           </Grid>

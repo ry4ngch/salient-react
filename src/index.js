@@ -9,7 +9,11 @@ export {
   default as Accordian,
   AccordianItem,
 } from "./utils/Salient/UI/Accordian/Accordian";
-export { default as Avatar } from "./utils/Salient/UI/Avatar/Avatar";
+export {
+  default as Avatar,
+  AvatarBadge,
+  AvatarStack,
+} from "./utils/Salient/UI/Avatar/Avatar";
 export { default as Badge } from "./utils/Salient/UI/Badge/Badge";
 export {
   default as Banner,

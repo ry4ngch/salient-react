@@ -25,6 +25,14 @@ const ModalOverlay = (props) => {
     }
   }, [props.showModal]);
 
+  const handleBlur = () => {
+    if (!document.hasFocus()) {
+      return;
+    }
+
+    props.onModalBlur();
+  };
+
   return (
     <React.Fragment>
       {props.showModal && (
@@ -35,7 +43,7 @@ const ModalOverlay = (props) => {
           <div
             className="modal-content"
             tabIndex="-1"
-            onBlur={props.onModalBlur}
+            onBlur={handleBlur}
             ref={ref}
           >
             <a className="modal-close" onClick={props.onCloseModal}></a>

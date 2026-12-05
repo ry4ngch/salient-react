@@ -116,7 +116,7 @@ Existing component schemes are unchanged: `Navbar` `theme` (`dark`, `offwhite`, 
 - **Card** - Cards with built-in hover animations (flip-x, flip-y, tilt, scale)
 - **Banner** - Alert/blockquote style banners with themes and dismissible actions
 - **Badge** - Status badges for notifications and labels
-- **Avatar** - Circular/square avatars with optional border and catch light
+- **Avatar** - Circular/rectangular avatars (image, icon, or text) with optional border, catch light, badges, and stacking
 - **Chart** - Horizontal/vertical bar charts with themed fills and optional value normalization
 
 ### Forms & Inputs
@@ -138,7 +138,6 @@ Existing component schemes are unchanged: `Navbar` `theme` (`dark`, `offwhite`, 
 - **Tab** - Horizontal/vertical tabs with box/underline styles, auto-converts to accordion on mobile
 - **Toolbar** - Action toolbars for tables and lists
 - **Upload** - File upload components
-- **Avatar** - User avatar components
 - **Icons** - FontAwesome integration
 
 ## Component Documentation
@@ -522,23 +521,36 @@ import { Sidebar, SideBarItem } from 'salient-react';
 ```
 
 ### Grid
-Bootstrap-like grid system.
+Bootstrap-like 12-column responsive grid.
 
 ```jsx
 import { Grid, GridRow, GridItem } from 'salient-react';
 
-<Grid>
-  <GridRow>
-    <GridItem>Row 1 - Item 1</GridItem>
-    <GridItem>Row 1 - Item 2</GridItem>
-    <GridItem>Row 1 - Item 3</GridItem>
+<Grid container gap={16}>
+  <GridRow cols={{ base: 1, md: 3 }} justify="between" align="center">
+    <GridItem>Auto-width equal columns</GridItem>
+    <GridItem>Auto-width equal columns</GridItem>
+    <GridItem>Auto-width equal columns</GridItem>
   </GridRow>
+
+  <GridRow gap={16}>
+    <GridItem span={{ base: 12, md: 8 }}>Main</GridItem>
+    <GridItem span={{ base: 12, md: 4 }} alignSelf="end">Aside</GridItem>
+  </GridRow>
+
   <GridRow>
-    <GridItem>Row 2 - Item 1</GridItem>
-    <GridItem>Row 2 - Item 2</GridItem>
+    <GridItem span={6} offset={3} order={1}>Centered 6/12</GridItem>
   </GridRow>
 </Grid>
 ```
+
+**Props**
+
+- `Grid`: `container` (caps width at breakpoints), `gap` (px number or CSS length).
+- `GridRow`: `gap`, `cols` (equal columns per row), `justify` (`start|center|end|between|around|evenly`), `align` (`start|center|end|stretch|baseline`).
+- `GridItem`: `span` (1–12 or `'auto'`), `offset` (0–12), `order` (0–12), `alignSelf` (`auto|start|center|end|stretch|baseline`).
+
+`span`, `offset`, `order` and `cols` accept a number or a responsive object: `{ base, sm, md, lg, xl }`. Breakpoints: `sm` 576px, `md` 768px, `lg` 992px, `xl` 1200px. Plain items (no `span`) keep the original equal-`flex` behavior and stack below 600px.
 
 ### Progress
 Linear/circular progress with milestones.
@@ -596,6 +608,7 @@ import { Drawer, Button } from '@ry4ngch/salient-react';
   position="left"
   hasBackdrop={true}
   onCloseDrawer={() => setShowDrawer(false)}
+  onDrawerBlur={() => setShowDrawer(false)}
 >
   <section>Drawer content</section>
 </Drawer>
@@ -604,26 +617,46 @@ import { Drawer, Button } from '@ry4ngch/salient-react';
 **Props:**
 - `showDrawer` - Boolean, controls visibility (default: false)
 - `onCloseDrawer` - Function, called by the close button
+- `onDrawerBlur` - Function, called by clicking outside the drawer
 - `title` - String, optional header
 - `position` - `left` | `right` (default: left)
 - `hasBackdrop` - Boolean, show the dimmed backdrop (default: true)
 
 ### Avatar
-Avatar image or custom icon with optional border and catch light.
+Avatar image, custom icon, or text with optional border, catch light, badge, and stacking.
 
 ```jsx
-import { Avatar } from '@ry4ngch/salient-react';
+import { Avatar, AvatarBadge, AvatarStack } from '@ry4ngch/salient-react';
 
-<Avatar src="/avatar.png" alt="User" size="64px" shape="circle" hasBorder={true} />
-<Avatar size="48px" hasCatchLight={true}>AB</Avatar>
+// Image
+<Avatar src="/avatar.png" alt="User" size="64px" hasBorder={true} />
+
+// Text with badge
+<Avatar size="48px" hasCatchLight={true}>
+  AB
+  <AvatarBadge>
+    <i className="icon icon-bookmark" />
+  </AvatarBadge>
+</Avatar>
+
+// Stacked avatars
+<AvatarStack>
+  <Avatar size="40px">SL</Avatar>
+  <Avatar size="40px">SL</Avatar>
+</AvatarStack>
 ```
 
-**Props:**
-- `shape` - `circle` | `square` (default: circle)
-- `size` - CSS size value for the avatar
+**Avatar props:**
+- `shape` - `circle` (default) | `rect`
+- `size` - CSS size value for the avatar (default: `100px`)
 - `src`, `alt` - Image source and alternative text
-- `hasBorder`, `borderGap`, `borderRotation` - Border styling
+- `children` - Custom content (icon or text); overrides `src`/`alt`
+- `hasBorder` - Boolean, dashed border ring
+- `borderGap` - Gap/offset between avatar and border (default: `0`)
+- `borderRotation` - Rotation applied to the catch-light layer (default: `0`)
 - `hasCatchLight` - Boolean, adds the glossy highlight
+
+**AvatarBadge** renders a small circular marker at the avatar's top-right corner. **AvatarStack** overlaps avatars horizontally; avatars scale up on hover.
 
 ### Chart
 Bar chart wrapper with themed fills.

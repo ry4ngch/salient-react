@@ -1,47 +1,214 @@
+@use "sass:map";
+@use "sass:math";
+
+$grid-breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+);
+
+$grid-container-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+);
+
+$grid-columns: 12;
+
+@mixin grid-span($n) {
+  flex: 0 0 auto;
+  // n/12 of the row, minus the share of flex gap the span absorbs
+  width: calc(
+    #{math.div($n, $grid-columns) * 100%} - #{math.div($grid-columns - $n, $grid-columns)} * var(--grid-gap)
+  );
+}
+
+@mixin grid-cols($n) {
+  flex: 0 0 auto;
+  width: calc((100% - #{$n - 1} * var(--grid-gap)) / #{$n});
+}
 
 .grid {
+  --grid-gap: 5px;
+  width: 100%;
+  display: block;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &.grid-container {
+    margin-inline: auto;
+
+    @each $bp, $min in $grid-breakpoints {
+      @media (min-width: $min) {
+        max-width: map.get($grid-container-widths, $bp);
+      }
+    }
+  }
+
+  .grid-row {
+    gap: var(--grid-gap);
     width: 100%;
-    display: table;
-    border-collapse:separate;
-    border-spacing:0px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 
-    * {
-        -webkit-box-sizing: border-box;
-        -moz-box-sizing: border-box;
-        box-sizing: border-box;
-    }   
+  .item {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 0 var(--grid-gap) 0;
+    align-items: center;
+    vertical-align: middle;
+  }
 
-    .item {
-        display: flex;
-        flex: 1;
-        margin: 0 0 5px 0;
-        align-items: center;
-        vertical-align: middle;
+  /* Equal-width columns per row (row-cols equivalent) */
+  @for $i from 1 through $grid-columns {
+    .grid-cols-#{$i} > .item {
+      @include grid-cols($i);
+    }
+  }
+
+  /* Auto-width column */
+  .grid-row .item-auto {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  /* Column spans, offsets and order (after cols so spans win) */
+  @for $i from 0 through $grid-columns {
+    @if $i > 0 {
+      .grid-row .item-#{$i} {
+        @include grid-span($i);
+      }
+
+      .grid-row .offset-#{$i} {
+        margin-left: #{math.div($i, $grid-columns) * 100%};
+      }
     }
 
-    .grid-row {
-        gap: 5px;
-        width: 100%;
-        display: flex;
-        flex-direction: row;
+    .grid-row .order-#{$i} {
+      order: $i;
     }
+  }
 
-}
-
-
-@media screen and (max-width: 600px) {
-    .grid {
-        .grid-row {
-            display: block;
-            width: 100%;
-            margin:0;
+  /* Responsive variants */
+  @each $bp, $min in $grid-breakpoints {
+    @media (min-width: $min) {
+      @for $i from 1 through $grid-columns {
+        .grid-cols-#{$bp}-#{$i} > .item {
+          @include grid-cols($i);
         }
-            
-        .item {
-            display: flex;
-            width: 100%;
-            margin: 0 0 5px 0;
-        }  
+      }
+
+      .grid-row .item-#{$bp}-auto {
+        flex: 0 0 auto;
+        width: auto;
+      }
+
+      @for $i from 0 through $grid-columns {
+        @if $i > 0 {
+          .grid-row .item-#{$bp}-#{$i} {
+            @include grid-span($i);
+          }
+
+          .grid-row .offset-#{$bp}-#{$i} {
+            margin-left: #{math.div($i, $grid-columns) * 100%};
+          }
+        }
+
+        .grid-row .order-#{$bp}-#{$i} {
+          order: $i;
+        }
+      }
     }
+  }
+
+  /* Row alignment */
+  .grid-justify-start {
+    justify-content: flex-start;
+  }
+  .grid-justify-center {
+    justify-content: center;
+  }
+  .grid-justify-end {
+    justify-content: flex-end;
+  }
+  .grid-justify-between {
+    justify-content: space-between;
+  }
+  .grid-justify-around {
+    justify-content: space-around;
+  }
+  .grid-justify-evenly {
+    justify-content: space-evenly;
+  }
+
+  .grid-align-start {
+    align-items: flex-start;
+  }
+  .grid-align-center {
+    align-items: center;
+  }
+  .grid-align-end {
+    align-items: flex-end;
+  }
+  .grid-align-stretch {
+    align-items: stretch;
+  }
+  .grid-align-baseline {
+    align-items: baseline;
+  }
+
+  /* Item alignment */
+  .grid-self-auto {
+    align-self: auto;
+  }
+  .grid-self-start {
+    align-self: flex-start;
+  }
+  .grid-self-center {
+    align-self: center;
+  }
+  .grid-self-end {
+    align-self: flex-end;
+  }
+  .grid-self-stretch {
+    align-self: stretch;
+  }
+  .grid-self-baseline {
+    align-self: baseline;
+  }
 }
 
+/* Stack plain items on small screens; explicit spans/cols keep their layout */
+@media screen and (max-width: 600px) {
+  .grid {
+    /* Stacked equal-column items: drop the row gap so vertical spacing
+       comes only from the item margin (no doubled gaps). */
+    .grid-row[class*="grid-cols"] {
+      row-gap: 0;
+    }
+
+    .grid-row:not([class*="grid-cols"]) {
+      display: block;
+      width: 100%;
+      margin: 0;
+    }
+
+    .grid-row:not([class*="grid-cols"]) .item:not([class*="item-"]) {
+      display: flex;
+      width: 100%;
+      flex: 1 1 100%;
+      margin: 0 0 var(--grid-gap) 0;
+    }
+  }
+}

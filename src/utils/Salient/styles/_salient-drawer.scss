@@ -5,11 +5,10 @@
   width: 100%;
   margin: 0;
   position: fixed;
-  position: absolute;
   top: 0;
   left: 0;
   bottom: 0;
-  overflow: auto;
+  overflow: hidden;
   z-index: 999;
 
     .drawer-content {
@@ -19,6 +18,7 @@
         width: min(100%, 40ch);
         height: 100%;
         position: absolute;
+        overflow-y: auto;
     }
 
     .drawer-right {
@@ -89,7 +89,17 @@
     }
 
     &.drawer-active .drawer-content {
-    animation: slideIn 0.2s ease-in-out forwards;
+        animation-duration: 0.2s;
+        animation-timing-function: ease-in-out;
+        animation-fill-mode: forwards;
+    }
+
+    &.drawer-active .drawer-right {
+        animation-name: slideInRight;
+    }
+
+    &.drawer-active .drawer-left {
+        animation-name: slideInLeft;
     }
 
     &.drawer-backdrop {
@@ -104,10 +114,21 @@
     }
 }
 
-@keyframes slideIn {
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
   to {
     transform: translateX(0);
-    -webkit-transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 

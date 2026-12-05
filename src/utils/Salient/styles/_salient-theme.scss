@@ -271,6 +271,19 @@ $sl-chart-indigo: $sl-indigo-deep;
   --sl-sidebar-border: rgb(0 0 0 / 0.2);
   --sl-sidebar-badge-bg: #{$sl-blue-soft};
 
+  /* Avatar */
+  --sl-avatar-bg: var(--sl-surface-sunken);
+  --sl-avatar-border: var(--sl-border-strong);
+  --sl-avatar-badge-bg: var(--sl-success);
+  --sl-avatar-accent: var(--sl-surface);
+  --sl-avatar-text: #{$sl-white};
+  --sl-avatar-palette-1: #2563eb;
+  --sl-avatar-palette-2: #059669;
+  --sl-avatar-palette-3: #d97706;
+  --sl-avatar-palette-4: #7c3aed;
+  --sl-avatar-palette-5: #db2777;
+  --sl-avatar-palette-6: #0891b2;
+
   /* Toolbar */
   --sl-toolbar-light: #{$sl-white};
   --sl-toolbar-dark: #{$sl-black};

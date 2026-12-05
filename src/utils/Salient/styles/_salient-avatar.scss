@@ -1,11 +1,15 @@
 @use "salient-theme" as *;
+
 :root {
     --avatar-size: 100px;
-    --bg1: var(--sl-surface-sunken);
-    --bgBorder: var(--sl-border-strong);
-    --accent: var(--sl-surface);
+    --bgAvatar: var(--sl-avatar-bg);
+    --bgBorder: var(--sl-avatar-border);
+    --bgBadge: var(--sl-avatar-badge-bg);
+    --accent: var(--sl-avatar-accent);
+    --avatar-text-color: var(--sl-avatar-text);
     --catchLightAfterSize: 12px;
     --catchLightBeforeSize: 8px;
+    --badgeSize: 1.5em;
     --borderLineType: dashed;
     --border-gap: 20px;
 }
@@ -14,6 +18,12 @@
     padding: var(--border-gap);
     position: relative;
     display: inline-grid;
+
+    @for $i from 1 through 6 {
+        &:nth-child(6n + #{$i}) .avatar-icon {
+            background-color: var(--sl-avatar-palette-#{$i});
+        }
+    }
 }
 
 .avatar * {
@@ -30,11 +40,15 @@
 
     background-size: cover;
     background-position: center;
-    background-color: var(--bg1);
+    background-color: var(--bgAvatar);
+    align-items:center;
+    justify-content:center;
+    display:flex;
+    color: var(--avatar-text-color);
 
     position: relative;
     z-index: 1;
-    overflow: hidden;
+    // overflow: hidden;
 
     justify-self: center;
     text-align: center;
@@ -53,6 +67,63 @@
 .avatar-border .avatar-inner {
     border: var(--borderLineType) 1px var(--bgBorder);
 }
+
+/* badge */
+.avatar-badge {
+    --angle: 135deg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center;
+    transform: translate(-50%, -50%) rotate(var(--angle)) !important;
+    height: 100% !important;
+    width: 100% !important;
+    left: 50%;
+    top: 50%;
+    position: absolute;
+   
+    & .avatar-badge__inner {
+        background: var(--bgBadge);
+        transform: translate(-50%, -50%) rotate(calc(var(--angle) * -1)) !important;
+        place-items: center;
+        top: 0;
+        height: var(--badgeSize);
+        aspect-ratio: 1;
+        position: absolute;
+        border-radius: 50%;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+
+        & > *::after,
+        & > *::before {
+            scale: 0.8;
+        }
+    }
+}
+
+.avatar-stack {
+    display:flex;
+    flex-direction:row;
+    & > * {
+        margin-left: -10px;
+    }
+
+    & .avatar-icon {
+        border: 1px solid var(--sl-border-strong);
+        box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.06), 0 2px 10px 0 rgba(0, 0, 0, 0.06);
+        transition: margin 0.1s ease-in-out;
+
+    }
+
+    & .avatar-icon:hover {
+        scale: 1.05;
+        z-index: 10;
+    }
+}
+
+
 
 /* catch light effect */
 .avatar-catch-light .avatar-inner {

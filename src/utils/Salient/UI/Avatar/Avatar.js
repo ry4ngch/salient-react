@@ -39,4 +39,21 @@ const Avatar = ({
   );
 };
 
+const AvatarBadge = ({ children, className, ...rest }) => {
+  return (
+    <div {...rest} className={["avatar-badge", className].join(" ").trim()}>
+      <div className="avatar-badge__inner">{children}</div>
+    </div>
+  );
+};
+
+const AvatarStack = ({ children, className, ...rest }) => {
+  return (
+    <div {...rest} className={["avatar-stack", className].join(" ").trim()}>
+      {children}
+    </div>
+  );
+};
+
 export default Avatar;
+export { AvatarBadge, AvatarStack };
